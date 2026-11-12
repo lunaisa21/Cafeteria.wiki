@@ -12,6 +12,7 @@
 | RQ09   |Permite mandarle un aviso automáticamente a cocina, caja y mesero en el momento que cambien el estado el pedido   | @sistema |
 | RF10   |  Al momento de hacer el cierre de caja el sistema debe presentar un reporte de ventas del día| @sistema |
 | RF11   | Deberá solicitar confirmación al usuario antes de eliminar información, cancelar pedidos o efectuar el cierre de caja. | @sistema |
+| RF11   |  | @sistema |
 ## No funcionales
 
 | Código | Descripción | Usuario funcional |
