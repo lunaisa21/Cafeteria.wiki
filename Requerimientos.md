@@ -12,7 +12,9 @@
 | RQ09   |Permite mandarle un aviso automáticamente a cocina, caja y mesero en el momento que cambien el estado el pedido   | @sistema |
 | RF10   |  Al momento de hacer el cierre de caja el sistema debe presentar un reporte de ventas del día| @sistema |
 | RF11   | Deberá solicitar confirmación al usuario antes de eliminar información, cancelar pedidos o efectuar el cierre de caja. | @sistema |
-| RF11   |  | @sistema |
+| RF12  | Necesitara descontar automáticamente del inventario los ingredientes y productos base de cada plato bebida adición o combo al momento de confirmar un pedido   | @sistema |
+| RF13  | Debe permitir al administrador registrar actualizar  y consultar los niveles de stock actual de productos en tiempo real   | @sistema |
+| RF14  |  Tendrá que bloquear o ocultar automáticamente del menú aquellos platos bebidas combos o adiciones cuyos ingredientes se hayan quedado sin  stock  | @sistema |
 ## No funcionales
 
 | Código | Descripción | Usuario funcional |
@@ -22,3 +24,4 @@
 | RQ03   | Debe restringir el acceso a las funciones administrativas mediante autenticación de usuario  | @sistema |
 | RQ04   | Debe contar con mensajes de error claros que orienten al usuario sobre cómo corregir una acción inválida.  | @sistema |
 | RQ05   | Las alertas relacionadas con cambios de estado de los pedidos deberán ser claramente visibles para el usuario hasta que este las confirme o visualice. | @sistema |
+| RQ05   |El sistema debe generar una alerta visual o automática para el encargado del inventario cuando el stock de un ingrediente clave alcance un nivel mínimo   | @sistema |
