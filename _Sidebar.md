@@ -1,10 +1,10 @@
 ## Analisis
 [Requerimientos](Requerimientos)
 
-[Diagrama de clases](Diagramadeclases)
+[Diagrama casos de usos](Diagramacasosdeusos)
 
-[Diagrama de secuencia ](Diagramadesecuencia)
+[Diagrama de clases ](Diagramadeclases)
 
-[3](3)
+[Diagrama por patron](Diagramaporpatron)
 
-[4 ](4)
+[Diagrama de secuencia](Diagramadesecuencia)
