@@ -9,4 +9,3 @@ Lenguaje: JDK 21 | Gestor de dependencias: Maven 3.2 | Desarrollado por: Luna Is
 Asesorado por: Vinni
 
 Version 1.0 2026
-FALTA EDITAR
