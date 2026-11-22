@@ -32,8 +32,14 @@ classDiagram
             +getPrecio() double
             +getIngredientes() List~ItemReceta~
         }
-        class Plato
-        class Bebida
+        class Plato {
+            -tiempoPreparacion: int
+            -esVegetariano: boolean
+        }
+        class Bebida {
+            -tamano: String
+            -esFria: boolean
+        }
         class AdicionDecorator {
             <<abstract>>
             #producto: Producto
@@ -142,8 +148,14 @@ classDiagram
             +aplica(p: Promocion, fecha: LocalDateTime) boolean
             +calcularDescuento(subtotal: double, p: Promocion) double
         }
-        class DescuentoPorDia
-        class DescuentoPorFranja
+        class DescuentoPorDia {
+            +aplica(p: Promocion, fecha: LocalDateTime) boolean
+            +calcularDescuento(subtotal: double, p: Promocion) double
+        }
+        class DescuentoPorFranja {
+            +aplica(p: Promocion, fecha: LocalDateTime) boolean
+            +calcularDescuento(subtotal: double, p: Promocion) double
+        }
         class MotorPromociones {
             -promociones: List~Promocion~
             -estrategias: List~EstrategiaDescuento~
@@ -156,8 +168,12 @@ classDiagram
             <<interface>>
             +procesar(monto: double) Pago
         }
-        class PagoEfectivo
-        class PagoTarjeta
+        class PagoEfectivo {
+            +procesar(monto: double) Pago
+        }
+        class PagoTarjeta {
+            +procesar(monto: double) Pago
+        }
         class GestorMenu {
             +presentarMenu() List~ItemMenu~
             +configurarMenu(i: ItemMenu) void
@@ -203,12 +219,14 @@ classDiagram
             +actualizar(t: T) void
             +eliminar(t: T) void
         }
-        class MenuDAO
-        class IngredienteDAO
-        class PedidoDAO
-        class PromocionDAO
-        class UsuarioDAO
-        class CierreCajaDAO
+        class ArchivoDAO~T~ {
+            -nombreArchivo: String
+            -tipo: Class~T~
+            +crear(t: T) void
+            +consultar() List~T~
+            +actualizar(t: T) void
+            +eliminar(t: T) void
+        }
         class GestorArchivos {
             -rutaBase: String
             +leerJson(archivo: String) String
@@ -303,24 +321,14 @@ classDiagram
     FachadaCafeteria --> GestorAutenticacion
 
     %% Persistencia JSON/TXT
-    MenuDAO ..|> GenericDAO
-    IngredienteDAO ..|> GenericDAO
-    PedidoDAO ..|> GenericDAO
-    PromocionDAO ..|> GenericDAO
-    UsuarioDAO ..|> GenericDAO
-    CierreCajaDAO ..|> GenericDAO
-    MenuDAO ..> GestorArchivos
-    IngredienteDAO ..> GestorArchivos
-    PedidoDAO ..> GestorArchivos
-    PromocionDAO ..> GestorArchivos
-    UsuarioDAO ..> GestorArchivos
-    CierreCajaDAO ..> GestorArchivos
-    GestorMenu --> MenuDAO
-    GestorInventario --> IngredienteDAO
-    GestorPedidos --> PedidoDAO
-    MotorPromociones --> PromocionDAO
-    GestorAutenticacion --> UsuarioDAO
-    GestorCaja --> CierreCajaDAO
+    ArchivoDAO ..|> GenericDAO : implementa
+    ArchivoDAO ..> GestorArchivos
+    GestorMenu --> ArchivoDAO
+    GestorInventario --> ArchivoDAO
+    GestorPedidos --> ArchivoDAO
+    MotorPromociones --> ArchivoDAO
+    GestorAutenticacion --> ArchivoDAO
+    GestorCaja --> ArchivoDAO
 
     %% Doble interfaz
     InterfazConsola --> FachadaCafeteria
