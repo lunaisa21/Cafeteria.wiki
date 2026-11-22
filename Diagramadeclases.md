@@ -25,9 +25,17 @@ classDiagram
             -precioBase: double
             -disponible: boolean
             -receta: Map~Ingrediente, Double~
+            +getDescripcion() String
+            +getPrecio() double
         }
-        class Plato
-        class Bebida
+        class Plato {
+            -tiempoPreparacion: int
+            -esVegetariano: boolean
+        }
+        class Bebida {
+            -tamano: String
+            -esFria: boolean
+        }
         class AdicionDecorator {
             -producto: Producto
             -nombre: String
@@ -87,9 +95,18 @@ classDiagram
             <<interface>>
             +actualizar(p: Pedido) void
         }
-        class NotificadorCocina
-        class NotificadorCaja
-        class NotificadorMesero
+        class NotificadorCocina {
+            +actualizar(p: Pedido) void
+            +mostrarAlertaCocina(p: Pedido) void
+        }
+        class NotificadorCaja {
+            +actualizar(p: Pedido) void
+            +mostrarAlertaCaja(p: Pedido) void
+        }
+        class NotificadorMesero {
+            +actualizar(p: Pedido) void
+            +mostrarAlertaMesero(p: Pedido) void
+        }
         class StockObservador {
             <<interface>>
             +alertaStockMinimo(i: Ingrediente) void
@@ -98,8 +115,15 @@ classDiagram
             <<interface>>
             +calcularDescuento(subtotal: double, p: Promocion) double
         }
-        class DescuentoPorDia
-        class DescuentoPorFranja
+        class DescuentoPorDia {
+            -dia: DayOfWeek
+            +calcularDescuento(subtotal: double, p: Promocion) double
+        }
+        class DescuentoPorFranja {
+            -horaInicio: LocalTime
+            -horaFin: LocalTime
+            +calcularDescuento(subtotal: double, p: Promocion) double
+        }
         class MotorPromociones {
             +crear(p: Promocion) void
             +modificar(p: Promocion) void
@@ -127,7 +151,17 @@ classDiagram
         class GestorAutenticacion {
             +login(nombre: String, clave: String) Usuario
         }
-        class FachadaCafeteria
+        class FachadaCafeteria {
+            -menu: GestorMenu
+            -pedidos: GestorPedidos
+            -inventario: GestorInventario
+            -promociones: MotorPromociones
+            -caja: GestorCaja
+            -auth: GestorAutenticacion
+            +iniciarSesion(nombre: String, clave: String) Usuario
+            +crearPedido(mesa: int) Pedido
+            +cerrarCaja() CierreCaja
+        }
         class GenericDAO~T~ {
             <<interface>>
             +crear(t: T) void
@@ -137,15 +171,21 @@ classDiagram
         }
         class ArchivoDAO~T~ {
             -nombreArchivo: String
+            +crear(t: T) void
+            +consultar() List~T~
+            +actualizar(t: T) void
+            +eliminar(t: T) void
         }
     }
 
     namespace interfaz {
         class InterfazConsola {
+            -fachada: FachadaCafeteria
             +pedirConfirmacion(msg: String) boolean
             +mostrarError(msg: String) void
         }
         class VentanaPrincipal {
+            -fachada: FachadaCafeteria
             +mostrarAlerta(msg: String) void
             +pedirConfirmacion(msg: String) boolean
             +mostrarError(msg: String) void
