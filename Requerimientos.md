@@ -4,17 +4,16 @@
 | RQ01   | Debe presentar un menú  | @sistema |
 | RQ02   | Debe permitir hacer adiciones a las bebidas y platos del menú | @sistema |
 | RQ03   | Necesita que el menú pueda ser configurado a las preferencias y necesidades del usuario   | @sistema |
-| RQ04   | Permite el armado de combos paso a paso, presentando múltiples opciones para este | @sistema|
-| RQ05   |Tendrá que proporcionar una opción para crear , modificar o eliminar promociones según franjas horarias y el días específicos  | @sistema|
-| RQ06  | Permitir al usuario actualizar el estado del pedido   | @sistema |
-| RQ07   | Deberá permitir realizar el cierre de caja al finalizar cada jornada, generando  un reporte de ventas con el resumen de las transacciones realizadas durante el día.  | @sistema |
-| RQ08   |  Debe presentar una modificación en el precio y descripción del pedido en caso de adiciones| @sistema |
-| RQ09   |Permite mandarle un aviso automáticamente a cocina, caja y mesero en el momento que cambien el estado el pedido   | @sistema |
-| RF10   |  Al momento de hacer el cierre de caja el sistema debe presentar un reporte de ventas del día| @sistema |
-| RF11   | Deberá solicitar confirmación al usuario antes de eliminar información, cancelar pedidos o efectuar el cierre de caja. | @sistema |
-| RF12  | Necesitara descontar automáticamente del inventario los ingredientes y productos base de cada plato bebida adición o combo al momento de confirmar un pedido   | @sistema |
-| RF13  | Debe permitir al administrador registrar actualizar  y consultar los niveles de stock actual de productos en tiempo real   | @sistema |
-| RF14  |  Tendrá que bloquear o ocultar automáticamente del menú aquellos platos bebidas combos o adiciones cuyos ingredientes se hayan quedado sin  stock  | @sistema |
+| RQ04   |Tendrá que proporcionar una opción para crear , modificar o eliminar promociones según franjas horarias y el días específicos  | @sistema|
+| RQ05  | Permitir al usuario actualizar el estado del pedido   | @sistema |
+| RQ06   | Deberá permitir realizar el cierre de caja al finalizar cada jornada, generando  un reporte de ventas con el resumen de las transacciones realizadas durante el día.  | @sistema |
+| RQ07   |  Debe presentar una modificación en el precio y descripción del pedido en caso de adiciones| @sistema |
+| RQ08   |Permite mandarle un aviso automáticamente a cocina, caja y mesero en el momento que cambien el estado el pedido   | @sistema |
+| RF09   |  Al momento de hacer el cierre de caja el sistema debe presentar un reporte de ventas del día| @sistema |
+| RF10   | Deberá solicitar confirmación al usuario antes de eliminar información, cancelar pedidos o efectuar el cierre de caja. | @sistema |
+| RF11  | Necesitara descontar automáticamente del inventario los ingredientes y productos base de cada plato bebida adición o combo al momento de confirmar un pedido   | @sistema |
+| RF12  | Debe permitir al administrador registrar actualizar  y consultar los niveles de stock actual de productos en tiempo real   | @sistema |
+| RF13  |  Tendrá que bloquear o ocultar automáticamente del menú aquellos platos bebidas combos o adiciones cuyos ingredientes se hayan quedado sin  stock  | @sistema |
 ## No funcionales
 
 | Código | Descripción | Usuario funcional |
