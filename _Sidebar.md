@@ -7,7 +7,11 @@
 
 [Diagrama de clases ](Diagramadeclases)
 
-[Diagrama por patron](Diagramaporpatron)
+[Diagrama por patron - Decorador ](DiagramaporpatronDecorador)
+
+[Diagrama por patron - Observer ](DiagramaporpatronObserver)
+
+[Diagrama por patron - Strategy ](DiagramaporpatronStrategy)
 
 [Diagrama de secuencia](Diagramadesecuencia)
 
