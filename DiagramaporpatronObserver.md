@@ -5,14 +5,11 @@ classDiagram
     direction TB
 
     class Pedido {
-        -idPedido: int
         -mesa: int
         -estado: EstadoPedido
         -lineas: List~LineaPedido~
-        -observadores: List~PedidoObservador~
         +cambiarEstado(e: EstadoPedido) void
         +agregarObservador(o: PedidoObservador) void
-        +quitarObservador(o: PedidoObservador) void
         +notificarObservadores() void
     }
     class PedidoObservador {
@@ -21,12 +18,15 @@ classDiagram
     }
     class NotificadorCocina {
         +actualizar(p: Pedido) void
+        +mostrarAlertaCocina(p: Pedido) void
     }
     class NotificadorCaja {
         +actualizar(p: Pedido) void
+        +mostrarAlertaCaja(p: Pedido) void
     }
     class NotificadorMesero {
         +actualizar(p: Pedido) void
+        +mostrarAlertaMesero(p: Pedido) void
     }
     class EstadoPedido {
         <<enumeration>>
@@ -40,19 +40,15 @@ classDiagram
         +actualizarEstado(p: Pedido, e: EstadoPedido) void
     }
     class GestorInventario {
-        -observadores: List~StockObservador~
         +actualizarStock(i: Ingrediente, c: double) void
         +descontarPorPedido(p: Pedido) void
-        +agregarObservador(o: StockObservador) void
     }
     class StockObservador {
         <<interface>>
         +alertaStockMinimo(i: Ingrediente) void
     }
-    class AlertaInventario {
-        +alertaStockMinimo(i: Ingrediente) void
-    }
     class Ingrediente {
+        -nombre: String
         -stockActual: double
         -stockMinimo: double
     }
@@ -61,24 +57,21 @@ classDiagram
     PedidoObservador <|.. NotificadorCocina
     PedidoObservador <|.. NotificadorCaja
     PedidoObservador <|.. NotificadorMesero
-    PedidoObservador ..> Pedido : lee el estado
     Pedido --> EstadoPedido
     GestorPedidos ..> Pedido : cambiarEstado()
 
-    GestorInventario o-- StockObservador : notifica
-    StockObservador <|.. AlertaInventario
+    GestorInventario o-- StockObservador : alerta stock mínimo
     GestorInventario ..> Ingrediente
     GestorPedidos --> GestorInventario
 
-    note for Pedido "ROL: Subject (pedidos)\nMantiene la lista de observadores\ny los notifica al cambiar el estado"
+    note for Pedido "ROL: Subject (pedidos)\nMantiene los observadores y los\nnotifica al cambiar el estado"
     note for PedidoObservador "ROL: Observer (pedidos)\nInterfaz que desacopla Pedido\nde las áreas"
     note for NotificadorCocina "ROL: ConcreteObserver"
     note for NotificadorCaja "ROL: ConcreteObserver"
     note for NotificadorMesero "ROL: ConcreteObserver"
     note for GestorPedidos "ROL: Client\nDispara el cambio de estado"
-    note for GestorInventario "ROL: Subject (stock)\nNotifica al llegar al nivel mínimo"
+    note for GestorInventario "ROL: Subject (stock)\nAlerta al llegar al nivel mínimo"
     note for StockObservador "ROL: Observer (stock)"
-    note for AlertaInventario "ROL: ConcreteObserver\nAvisa al Encargado de Inventario"
 ```
 
 
