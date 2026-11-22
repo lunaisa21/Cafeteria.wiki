@@ -34,13 +34,6 @@ Para garantizar la mantenibilidad del software, identificamos tres áreas críti
 * **Relación SOLID:** Cumple **Open/Closed** (nuevas promociones son nuevas clases, no modificaciones) y **Single Responsibility** (cada clase de descuento hace solo su cálculo).
 * **Ventajas:** Fácil de testear y expandir. **Desventajas:** El cliente (la UI) debe conocer las estrategias para asignarlas.
 
-### Patrón 4: Builder (Creacional)
-* **Problema del proyecto:** El requerimiento RQ04 pide armar combos paso a paso con múltiples opciones (entrada, plato fuerte, bebida, postre). Si usamos un constructor tradicional, tendríamos un constructor con 10 parámetros, donde es fácil equivocarse de orden.
-* **Solución:** El patrón **Builder**. Permite construir el objeto `Combo` paso a paso (`conEntrada()`, `conBebida()`, `construir()`), validando que el combo esté completo antes de instanciarlo.
-* **Alternativa descartada:** Patrón Factory. Se descartó porque Factory crea objetos de una vez, y aquí necesitamos un proceso de construcción paso a paso.
-* **Relación SOLID:** Cumple **Single Responsibility** (separa la construcción compleja de la representación del objeto).
-* **Ventajas:** Código legible y seguro para el armado de combos. **Desventajas:** Requiere crear una clase Builder por cada tipo de objeto complejo.
-
 ---
 
 ## 3. Arquitectura General
