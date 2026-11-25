@@ -55,6 +55,7 @@ classDiagram
             -metodoPago: MetodoPago
             -lineas: List~LineaPedido~
             -total: double
+            -stockDescontado: boolean
             +cambiarEstado(e: EstadoPedido) void
             +agregarObservador(o: PedidoObservador) void
             +notificarObservadores() void
@@ -136,6 +137,7 @@ classDiagram
             +ocultarAgotados() void
         }
         class GestorPedidos {
+            +crearPedido(mesa: int)
             +confirmarPedido(p: Pedido) void
             +actualizarEstado(p: Pedido, e: EstadoPedido) void
             +cancelarPedido(p: Pedido) void
@@ -144,6 +146,7 @@ classDiagram
             +actualizarStock(i: Ingrediente, c: double) void
             +descontarPorPedido(p: Pedido) void
             +hayStock(p: Producto) boolean
+            +reponerPorPedido(p: Pedido) void
         }
         class GestorCaja {
             +cerrarCaja(fecha: LocalDate) CierreCaja
