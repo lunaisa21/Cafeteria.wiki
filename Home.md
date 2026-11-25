@@ -6,6 +6,5 @@ Aplicacion interactiva de una cafeteria o restaurante
 
 Lenguaje: JDK 26 | Gestor de dependencias: Maven 3.2 | Desarrollado por: Luna Isabella Martinez Marthos, Daniel Alfonso Mateus Neva y  Harold David Higuera Torres
 
-Asesorado por: Vinni
 
 Version 1.0 2026
