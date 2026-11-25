@@ -4,6 +4,7 @@ classDiagram
 
     namespace datos {
         class Usuario {
+            -idUsuario: int
             -nombre: String
             -clave: String
             -rol: Rol
@@ -20,6 +21,7 @@ classDiagram
         }
         class ItemMenu {
             <<abstract>>
+            -idItem: int
             -nombre: String
             -descripcion: String
             -precioBase: double
@@ -44,18 +46,24 @@ classDiagram
             +getPrecio() double
         }
         class Ingrediente {
+            -idIngrediente: int
             -nombre: String
             -stockActual: double
             -stockMinimo: double
         }
         class Pedido {
+            -idPedido: int
             -mesa: int
             -fecha: LocalDateTime
             -estado: EstadoPedido
             -metodoPago: MetodoPago
             -lineas: List~LineaPedido~
+            -subtotal: double
+            -descuento: double
             -total: double
             -stockDescontado: boolean
+            +agregarLinea(l: LineaPedido) void
+            +calcularSubtotal() double
             +cambiarEstado(e: EstadoPedido) void
             +agregarObservador(o: PedidoObservador) void
             +notificarObservadores() void
@@ -63,6 +71,7 @@ classDiagram
         class LineaPedido {
             -producto: Producto
             -cantidad: int
+            +getSubtotal() double
         }
         class EstadoPedido {
             <<enumeration>>
@@ -78,11 +87,13 @@ classDiagram
             TARJETA
         }
         class Promocion {
+            -idPromocion: int
             -nombre: String
             -diasSemana: List~DayOfWeek~
             -horaInicio: LocalTime
             -horaFin: LocalTime
             -porcentaje: double
+            -activa: boolean
         }
         class CierreCaja {
             -fecha: LocalDate
@@ -112,17 +123,17 @@ classDiagram
             <<interface>>
             +alertaStockMinimo(i: Ingrediente) void
         }
+        class AlertaInventario {
+            +alertaStockMinimo(i: Ingrediente) void
+        }
         class EstrategiaDescuento {
             <<interface>>
             +calcularDescuento(subtotal: double, p: Promocion) double
         }
         class DescuentoPorDia {
-            -dia: DayOfWeek
             +calcularDescuento(subtotal: double, p: Promocion) double
         }
         class DescuentoPorFranja {
-            -horaInicio: LocalTime
-            -horaFin: LocalTime
             +calcularDescuento(subtotal: double, p: Promocion) double
         }
         class MotorPromociones {
@@ -137,7 +148,7 @@ classDiagram
             +ocultarAgotados() void
         }
         class GestorPedidos {
-            +crearPedido(mesa: int)
+            +crearPedido(mesa: int) Pedido
             +confirmarPedido(p: Pedido) void
             +actualizarEstado(p: Pedido, e: EstadoPedido) void
             +cancelarPedido(p: Pedido) void
@@ -145,14 +156,15 @@ classDiagram
         class GestorInventario {
             +actualizarStock(i: Ingrediente, c: double) void
             +descontarPorPedido(p: Pedido) void
-            +hayStock(p: Producto) boolean
             +reponerPorPedido(p: Pedido) void
+            +hayStock(p: Producto) boolean
         }
         class GestorCaja {
             +cerrarCaja(fecha: LocalDate) CierreCaja
         }
         class GestorAutenticacion {
             +login(nombre: String, clave: String) Usuario
+            +tienePermiso(u: Usuario, accion: String) boolean
         }
         class FachadaCafeteria {
             -menu: GestorMenu
@@ -172,12 +184,29 @@ classDiagram
             +actualizar(t: T) void
             +eliminar(t: T) void
         }
-        class ArchivoDAO~T~ {
-            -nombreArchivo: String
-            +crear(t: T) void
-            +consultar() List~T~
-            +actualizar(t: T) void
-            +eliminar(t: T) void
+        class ItemMenuDAO {
+            +consultarDisponibles() List~ItemMenu~
+        }
+        class IngredienteDAO {
+            +consultarBajoMinimo() List~Ingrediente~
+        }
+        class PedidoDAO {
+            +consultarPorFecha(f: LocalDate) List~Pedido~
+        }
+        class PromocionDAO {
+            +consultarActivas() List~Promocion~
+        }
+        class UsuarioDAO {
+            +buscarPorNombre(n: String) Usuario
+        }
+        class CierreCajaDAO {
+            +consultarPorFecha(f: LocalDate) CierreCaja
+        }
+        class GestorConexion {
+            -url: String
+            -usuario: String
+            -clave: String
+            +obtenerConexion() Connection
         }
     }
 
@@ -214,6 +243,8 @@ classDiagram
     NotificadorCocina ..|> PedidoObservador
     NotificadorCaja ..|> PedidoObservador
     NotificadorMesero ..|> PedidoObservador
+    GestorPedidos --> PedidoObservador
+    AlertaInventario ..|> StockObservador
     GestorInventario o-- StockObservador : alerta stock minimo
 
     %% Strategy
@@ -233,14 +264,25 @@ classDiagram
     FachadaCafeteria --> GestorCaja
     FachadaCafeteria --> GestorAutenticacion
 
-    %% Persistencia
-    ArchivoDAO ..|> GenericDAO : implementa
-    GestorMenu --> ArchivoDAO
-    GestorInventario --> ArchivoDAO
-    GestorPedidos --> ArchivoDAO
-    MotorPromociones --> ArchivoDAO
-    GestorAutenticacion --> ArchivoDAO
-    GestorCaja --> ArchivoDAO
+    %% Persistencia PostgreSQL (Neon) con JDBC/DAO
+    ItemMenuDAO ..|> GenericDAO
+    IngredienteDAO ..|> GenericDAO
+    PedidoDAO ..|> GenericDAO
+    PromocionDAO ..|> GenericDAO
+    UsuarioDAO ..|> GenericDAO
+    CierreCajaDAO ..|> GenericDAO
+    ItemMenuDAO ..> GestorConexion
+    IngredienteDAO ..> GestorConexion
+    PedidoDAO ..> GestorConexion
+    PromocionDAO ..> GestorConexion
+    UsuarioDAO ..> GestorConexion
+    CierreCajaDAO ..> GestorConexion
+    GestorMenu --> ItemMenuDAO
+    GestorInventario --> IngredienteDAO
+    GestorPedidos --> PedidoDAO
+    MotorPromociones --> PromocionDAO
+    GestorAutenticacion --> UsuarioDAO
+    GestorCaja --> CierreCajaDAO
 
     %% Doble interfaz
     InterfazConsola --> FachadaCafeteria
