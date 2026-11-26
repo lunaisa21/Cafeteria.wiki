@@ -13,6 +13,7 @@ classDiagram
             <<enumeration>>
             ADMINISTRADOR
             MESERO_CAJERO
+            +puedeAdministrar() boolean
         }
         class Producto {
             <<interface>>
