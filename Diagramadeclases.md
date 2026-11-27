@@ -1,9 +1,8 @@
-<details>
-<summary>Haz clic aquí para ver el Diagrama de Clases</summary>
-
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#F3F4F6", "primaryTextColor": "#111827", "primaryBorderColor": "#374151", "lineColor": "#6B7280", "secondaryColor": "#FEF3C7", "tertiaryColor": "#E0F2FE"}, "class": {"useMaxWidth": false}}}%%
 classDiagram
-direction TB
+direction LR
+
 namespace datos {
     class Usuario {
         -idUsuario: int
@@ -128,6 +127,7 @@ namespace datos {
         +generarReporte() String
     }
 }
+
 namespace Operaciones {
     class PedidoObservador {
         <<interface>>
@@ -314,6 +314,7 @@ namespace Operaciones {
         +obtenerConexion() Connection
     }
 }
+
 namespace Interfaz {
     class InterfazConsola {
         -fachada: FachadaCafeteria
@@ -333,7 +334,8 @@ namespace Interfaz {
         +crearFachadaEnMemoria()$ FachadaCafeteria
     }
 }
-%% Datos y Decorator (Component / ConcreteComponent / Decorator)
+
+%% Datos y Decorator
 Usuario --> Rol
 ItemMenu ..|> Producto : Component
 Plato --|> ItemMenu
@@ -347,7 +349,8 @@ LineaPedido --> Producto
 Pedido --> EstadoPedido
 Pedido --> MetodoPago
 CierreCaja o-- Pedido
-%% Observer (Pedidos e Inventario)
+
+%% Observer
 Pedido o-- PedidoObservador : Subject notifica Observer
 NotificadorCocina ..|> PedidoObservador
 NotificadorCaja ..|> PedidoObservador
@@ -355,11 +358,13 @@ NotificadorMesero ..|> PedidoObservador
 GestorPedidos --> PedidoObservador
 AlertaInventario ..|> StockObservador
 GestorInventario o-- StockObservador : Subject notifica stock minimo
-%% Strategy (Promociones)
+
+%% Strategy
 DescuentoPorDia ..|> EstrategiaDescuento
 DescuentoPorFranja ..|> EstrategiaDescuento
 MotorPromociones o-- EstrategiaDescuento : Context usa Strategy
 MotorPromociones o-- Promocion
+
 %% Logica y Facade
 GestorPedidos --> GestorInventario
 GestorPedidos --> MotorPromociones
@@ -376,6 +381,7 @@ FachadaCafeteria --> NotificadorCaja
 FachadaCafeteria --> NotificadorMesero
 FachadaCafeteria --> AlertaInventario
 FachadaCafeteria --> Usuario
+
 %% Persistencia PostgreSQL (Neon) con JDBC/DAO + Singleton
 ItemMenuDAO ..|> GenericDAO
 IngredienteDAO ..|> GenericDAO
@@ -396,6 +402,7 @@ GestorCaja --> CierreCajaDAO
 GestorCaja --> PedidoDAO
 MotorPromociones --> PromocionDAO
 GestorAutenticacion --> UsuarioDAO
+
 %% Doble Interfaz y Punto de Entrada
 InterfazConsola --> FachadaCafeteria : usa Facade
 VentanaPrincipal --> FachadaCafeteria : usa Facade
@@ -404,5 +411,3 @@ Main ..> InterfazConsola
 Main ..> VentanaPrincipal
 Main ..> GestorConexion
 ```
-
-</details>
