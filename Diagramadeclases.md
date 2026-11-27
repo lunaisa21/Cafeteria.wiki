@@ -1,3 +1,6 @@
+<details>
+<summary>Haz clic aquí para ver el Diagrama de Clases</summary>
+
 ```mermaid
 classDiagram
 direction TB
@@ -401,3 +404,5 @@ Main ..> InterfazConsola
 Main ..> VentanaPrincipal
 Main ..> GestorConexion
 ```
+
+</details>
